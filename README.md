@@ -1,6 +1,48 @@
 # pdfrename
 
-按文章标题给 PDF 重命名的本地 Rust CLI。输入一条命令即可把 PDF 改成「文章标题.pdf」。
+按文章标题给 PDF 重命名的本地 Rust CLI。输入一条命令，即可把 PDF 文件名改成「文章标题.pdf」。
+
+A local Rust CLI that renames PDF files to their article titles.
+
+## 效果预览
+
+```text
+$ pdfrename --dry-run ~/Downloads/文献
+预览模式（不改动文件），共 7 个 PDF
+
+  0142569970180102.pdf
+    → Careership - a sociological theory of career decision making.pdf
+      [crossref · DOI 10.1080/0142569970180102]
+  ED015486.pdf
+    → Information and Decision Theories Applied to College Choice and Planning.pdf
+      [text]
+  ...
+
+完成：待重命名 7 个
+```
+
+## 安装
+
+### 方法一：下载预编译二进制（推荐，无需安装 Rust）
+
+从 [Releases](https://github.com/zhangllu/pdfrename/releases) 下载对应平台的二进制（目前提供 macOS Apple Silicon），放到 `PATH` 里即可：
+
+```bash
+# 示例：macOS Apple Silicon
+chmod +x pdfrename-macos-arm64
+mv pdfrename-macos-arm64 ~/.local/bin/pdfrename
+```
+
+> 运行仍需 poppler（见下方「运行依赖」）。
+
+### 方法二：从源码构建
+
+```bash
+git clone https://github.com/zhangllu/pdfrename.git
+cd pdfrename
+cargo build --release
+cp target/release/pdfrename ~/.local/bin/pdfrename
+```
 
 ## 用法
 
@@ -25,6 +67,8 @@ pdfrename --offline ~/Downloads/文献
 pdfrename --json --dry-run ~/Downloads/文献
 ```
 
+完整参数：`pdfrename --help`
+
 ## 标题识别优先级
 
 1. 首页 DOI → Crossref 查官方标题（联网；`--offline` 跳过）
@@ -40,16 +84,17 @@ pdfrename --json --dry-run ~/Downloads/文献
 - 文件名中的 `/ \ * ? " < > |` 变空格，冒号变 ` - `，过长按字符边界截断
 - 未识别出标题时保持原名并提示
 
-## 依赖
+## 运行依赖
 
-- 构建：Rust（cargo）
-- 运行：poppler 的 `pdfinfo`、`pdftotext`、`pdftohtml`（macOS 上 `brew install poppler`）
-- 可选：`42md`（兜底）
+- poppler 的 `pdfinfo`、`pdftotext`、`pdftohtml`
+  - macOS：`brew install poppler`
+  - Debian / Ubuntu：`apt install poppler-utils`
+- 可选：`42md`（标题兜底，不装也能用其余四种来源）
 
-## 构建与安装
+## 构建依赖
 
-```bash
-cd ~/tools/pdfrename
-cargo build --release
-cp target/release/pdfrename ~/.local/bin/pdfrename
-```
+- Rust 工具链（`cargo`）
+
+## License
+
+[MIT](./LICENSE)
