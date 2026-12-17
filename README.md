@@ -60,7 +60,7 @@ pdfrename ~/Downloads/文献/0142569970180102.pdf
 # 递归子文件夹
 pdfrename -r ~/Downloads/文献
 
-# 不联网（跳过 Crossref DOI 查询，只用本机信息）
+# 不联网（跳过 Crossref DOI 查询，只用本地信息）
 pdfrename --offline ~/Downloads/文献
 
 # 机器可读输出
@@ -75,7 +75,7 @@ pdfrename --json --dry-run ~/Downloads/文献
 2. PDF 内嵌元数据 Title（pdfinfo）
 3. 首页版式：用 pdftohtml 的字号 / 加粗找标题行
 4. 首页文本启发式（扫描件、ERIC 报告这类全大写标题，自动转成正常大小写）
-5. 42md 兜底（本机装了 42md 时）
+5. 42md 兜底（安装了 42md 时，可选）
 
 ## 设计特色
 
@@ -91,13 +91,13 @@ pdfrename --json --dry-run ~/Downloads/文献
 
 每一层都专门写了「什么不算标题」的过滤规则：`untitled`、期刊页眉、DOI/URL、`Microsoft Word -`、扫描报告的字段行等。识别准确靠的不是更聪明的猜，而是更严的拒。
 
-### 组合系统工具，而非重造轮子
+### 组合开源工具，而非重造轮子
 
-PDF 解析复用系统里已装的 poppler（`pdfinfo` / `pdftotext` / `pdftohtml`），`42md` 只做兜底。只有系统工具给不了的信息（字号、加粗）才去解析底层格式。
+PDF 文本与版式解析复用开源工具 poppler（`pdfinfo` / `pdftotext` / `pdftohtml`，需自行安装，见「运行依赖」）；`42md` 是可选第三方工具，仅作标题兜底。只有 poppler 提供不了的信息（字号、加粗）才去解析底层格式。
 
 ### 单一静态二进制
 
-用 Rust 编写，编译成单个可执行文件，无需 Python 环境或额外依赖即可运行，冷启动毫秒级。
+用 Rust 编写，编译成单个可执行文件，不依赖 Python 环境，冷启动毫秒级；标题解析所需的外部命令见「运行依赖」。
 
 ## 安全设计
 
